@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="LeanGate architecture"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#66708f"/></marker></defs>
+<rect width="1200" height="800" rx="18" fill="#f3f5fa"/>
+<text x="40" y="48" font-size="26" fill="#16224f" font-weight="700" text-anchor="start">LeanGate architecture</text>
+<rect x="40" y="58" width="272" height="4" rx="2" fill="#ffc83d"/>
+<rect x="40" y="90" width="265" height="66" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2" />
+<text x="172" y="119" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">HR Assistant</text>
+<text x="172" y="142" font-size="15" fill="#fff" font-weight="400" text-anchor="middle">port 8001</text>
+<rect x="325" y="90" width="265" height="66" rx="12" fill="#be185d" stroke="#be185d" stroke-width="2" />
+<text x="457" y="119" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">Ticket Support</text>
+<text x="457" y="142" font-size="15" fill="#fff" font-weight="400" text-anchor="middle">port 8002</text>
+<rect x="610" y="90" width="265" height="66" rx="12" fill="#4d7c0f" stroke="#4d7c0f" stroke-width="2" />
+<text x="742" y="119" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">Finance Assistant</text>
+<text x="742" y="142" font-size="15" fill="#fff" font-weight="400" text-anchor="middle">port 8003</text>
+<rect x="895" y="90" width="265" height="66" rx="12" fill="#ffffff" stroke="#66708f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="1027" y="119" font-size="18" fill="#18203a" font-weight="700" text-anchor="middle">Your next app</text>
+<text x="1027" y="142" font-size="15" fill="#59627d" font-weight="400" text-anchor="middle">a URL, a key, one entry</text>
+<path d="M172 156V182" stroke="#66708f" stroke-width="2.5"/>
+<path d="M457 156V182" stroke="#66708f" stroke-width="2.5"/>
+<path d="M742 156V182" stroke="#66708f" stroke-width="2.5"/>
+<path d="M1027 156V182" stroke="#66708f" stroke-width="2.5"/>
+<path d="M172 182H1027" stroke="#66708f" stroke-width="2.5"/>
+<path d="M600 182V222" stroke="#66708f" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="614" y="209" font-size="15" fill="#59627d" font-weight="600" text-anchor="start">One API, with a key for each app</text>
+<rect x="40" y="224" width="1120" height="292" rx="12" fill="#16224f" stroke="#16224f" stroke-width="2" />
+<text x="64" y="260" font-size="22" fill="#fff" font-weight="700" text-anchor="start">LeanGate gateway</text>
+<text x="1136" y="260" font-size="16" fill="#ccd4ef" font-weight="400" text-anchor="end">port 8000 · each app can switch layers on or off</text>
+<rect x="60" y="290" width="144" height="112" rx="12" fill="#ffffff" stroke="#7436b8" stroke-width="2" />
+<rect x="60" y="290" width="144" height="34" rx="12" fill="#7436b8"/><rect x="60" y="308" width="144" height="16" fill="#7436b8"/>
+<text x="132" y="313" font-size="15.5" fill="#fff" font-weight="700" text-anchor="middle">Hide private</text>
+<text x="132" y="352" font-size="15" fill="#18203a" font-weight="400" text-anchor="middle">names to tags</text>
+<rect x="82" y="366" width="100" height="24" rx="12" fill="#ddf4e8"/>
+<text x="132" y="383" font-size="13.5" fill="#075c39" font-weight="600" text-anchor="middle">local model</text>
+<path d="M205 346h9" stroke="#fff" stroke-width="2.5"/>
+<rect x="216" y="290" width="144" height="112" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+<rect x="216" y="290" width="144" height="34" rx="12" fill="#b45309"/><rect x="216" y="308" width="144" height="16" fill="#b45309"/>
+<text x="288" y="313" font-size="15.5" fill="#fff" font-weight="700" text-anchor="middle">Check cache</text>
+<text x="288" y="352" font-size="15" fill="#18203a" font-weight="400" text-anchor="middle">asked before?</text>
+<rect x="238" y="366" width="100" height="24" rx="12" fill="#ddf4e8"/>
+<text x="288" y="383" font-size="13.5" fill="#075c39" font-weight="600" text-anchor="middle">local model</text>
+<path d="M288 402V424" stroke="#ffc83d" stroke-width="2.5"/>
+<text x="288" y="443" font-size="14.5" fill="#ffc83d" font-weight="600" text-anchor="middle">found: reply now</text>
+<path d="M361 346h9" stroke="#fff" stroke-width="2.5"/>
+<rect x="372" y="290" width="144" height="112" rx="12" fill="#ffffff" stroke="#c0322b" stroke-width="2" />
+<rect x="372" y="290" width="144" height="34" rx="12" fill="#c0322b"/><rect x="372" y="308" width="144" height="16" fill="#c0322b"/>
+<text x="444" y="313" font-size="15.5" fill="#fff" font-weight="700" text-anchor="middle">Check question</text>
+<text x="444" y="352" font-size="15" fill="#18203a" font-weight="400" text-anchor="middle">is it safe?</text>
+<rect x="394" y="366" width="100" height="24" rx="12" fill="#dfeafb"/>
+<text x="444" y="383" font-size="13.5" fill="#12479a" font-weight="600" text-anchor="middle">cloud AI</text>
+<path d="M444 402V424" stroke="#ffc83d" stroke-width="2.5"/>
+<text x="444" y="443" font-size="14.5" fill="#ffc83d" font-weight="600" text-anchor="middle">unsafe: blocked</text>
+<path d="M517 346h9" stroke="#fff" stroke-width="2.5"/>
+<rect x="528" y="290" width="144" height="112" rx="12" fill="#ffffff" stroke="#1b62c9" stroke-width="2" />
+<rect x="528" y="290" width="144" height="34" rx="12" fill="#1b62c9"/><rect x="528" y="308" width="144" height="16" fill="#1b62c9"/>
+<text x="600" y="313" font-size="15.5" fill="#fff" font-weight="700" text-anchor="middle">Pick model</text>
+<text x="600" y="352" font-size="15" fill="#18203a" font-weight="400" text-anchor="middle">easy or hard?</text>
+<rect x="550" y="366" width="100" height="24" rx="12" fill="#ddf4e8"/>
+<text x="600" y="383" font-size="13.5" fill="#075c39" font-weight="600" text-anchor="middle">local model</text>
+<path d="M673 346h9" stroke="#fff" stroke-width="2.5"/>
+<rect x="684" y="290" width="144" height="112" rx="12" fill="#ffffff" stroke="#3f4a6b" stroke-width="2" />
+<rect x="684" y="290" width="144" height="34" rx="12" fill="#3f4a6b"/><rect x="684" y="308" width="144" height="16" fill="#3f4a6b"/>
+<text x="756" y="313" font-size="15.5" fill="#fff" font-weight="700" text-anchor="middle">Ask AI</text>
+<text x="756" y="352" font-size="15" fill="#18203a" font-weight="400" text-anchor="middle">get the answer</text>
+<rect x="706" y="366" width="100" height="24" rx="12" fill="#dfeafb"/>
+<text x="756" y="383" font-size="13.5" fill="#12479a" font-weight="600" text-anchor="middle">cloud AI</text>
+<path d="M829 346h9" stroke="#fff" stroke-width="2.5"/>
+<rect x="840" y="290" width="144" height="112" rx="12" fill="#ffffff" stroke="#c0322b" stroke-width="2" />
+<rect x="840" y="290" width="144" height="34" rx="12" fill="#c0322b"/><rect x="840" y="308" width="144" height="16" fill="#c0322b"/>
+<text x="912" y="313" font-size="15.5" fill="#fff" font-weight="700" text-anchor="middle">Check answer</text>
+<text x="912" y="352" font-size="15" fill="#18203a" font-weight="400" text-anchor="middle">is it safe?</text>
+<rect x="862" y="366" width="100" height="24" rx="12" fill="#dfeafb"/>
+<text x="912" y="383" font-size="13.5" fill="#12479a" font-weight="600" text-anchor="middle">cloud AI</text>
+<path d="M912 402V424" stroke="#ffc83d" stroke-width="2.5"/>
+<text x="912" y="443" font-size="14.5" fill="#ffc83d" font-weight="600" text-anchor="middle">unsafe: blocked</text>
+<path d="M985 346h9" stroke="#fff" stroke-width="2.5"/>
+<rect x="996" y="290" width="144" height="112" rx="12" fill="#ffffff" stroke="#7436b8" stroke-width="2" />
+<rect x="996" y="290" width="144" height="34" rx="12" fill="#7436b8"/><rect x="996" y="308" width="144" height="16" fill="#7436b8"/>
+<text x="1068" y="313" font-size="15.5" fill="#fff" font-weight="700" text-anchor="middle">Restore</text>
+<text x="1068" y="352" font-size="15" fill="#18203a" font-weight="400" text-anchor="middle">tags to names</text>
+<text x="600" y="492" font-size="16" fill="#ccd4ef" font-weight="400" text-anchor="middle">If a switched-on privacy or safety check cannot run, the request is refused. Nothing goes through unchecked.</text>
+<path d="M220 516V566" stroke="#66708f" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M600 516V566" stroke="#66708f" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M980 516V566" stroke="#66708f" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="568" width="360" height="190" rx="12" fill="#ffffff" stroke="#0b7048" stroke-width="2" />
+<text x="220" y="600" font-size="19" fill="#075c39" font-weight="700" text-anchor="middle">Local models</text>
+<text x="220" y="624" font-size="15" fill="#59627d" font-weight="400" text-anchor="middle">run on your own machine</text>
+<text x="220" y="662" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Private data finder (GLiNER)</text>
+<text x="220" y="690" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Sentence embeddings</text>
+<text x="220" y="730" font-size="15" fill="#59627d" font-weight="400" text-anchor="middle">used by privacy, cache and routing</text>
+<rect x="420" y="568" width="360" height="190" rx="12" fill="#ffffff" stroke="#1b62c9" stroke-width="2" />
+<text x="600" y="600" font-size="19" fill="#12479a" font-weight="700" text-anchor="middle">Cloud AI models</text>
+<text x="600" y="624" font-size="15" fill="#59627d" font-weight="400" text-anchor="middle">main provider, then backup provider</text>
+<text x="600" y="662" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Small model for easy questions</text>
+<text x="600" y="690" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Big model for hard questions</text>
+<text x="600" y="718" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Safety model for the checks</text>
+<rect x="800" y="568" width="360" height="190" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+<text x="980" y="600" font-size="19" fill="#854006" font-weight="700" text-anchor="middle">Records and dashboard</text>
+<text x="980" y="624" font-size="15" fill="#59627d" font-weight="400" text-anchor="middle">saved in SQLite</text>
+<text x="980" y="662" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Status, model and path</text>
+<text x="980" y="690" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Tokens, cost and time</text>
+<text x="980" y="718" font-size="16" fill="#18203a" font-weight="400" text-anchor="middle">Questions, only with hiding on</text>
+</svg>

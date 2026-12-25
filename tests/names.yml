@@ -1,0 +1,43 @@
+# Test messages for the private data layer. None of these were used to tune it.
+private:  # message: the value that must be hidden
+  harshita needs vpn: harshita
+  is ritu on leave today?: ritu
+  ask gowtham to approve it: gowtham
+  Omkar needs access to Jira: Omkar
+  bhavana cannot open outlook: bhavana
+  please unlock the account of tejaswini: tejaswini
+  Zubair Ansari joined the finance team: Zubair Ansari
+  what is the salary of chaitanya reddy: chaitanya reddy
+  my colleague Nkechi Okafor is locked out: Nkechi Okafor
+  Laptop for Phaneendra has not arrived: Phaneendra
+  hi this is jaswinder from sales, my wifi is down: jaswinder
+  Can Meenakshi carry over her leave?: Meenakshi
+  my manager is Siddharth Iyer: Siddharth Iyer
+  yashwanth said my leave is approved: yashwanth
+  Please add Wei Zhang to the project folder: Wei Zhang
+  raise a ticket for mounika, her screen is broken: mounika
+  who approved the claim of Balakrishna?: Balakrishna
+  send the payslip to Ishaan Mehta: Ishaan Mehta
+  nagarjuna's laptop will not start: nagarjuna
+  I am Thomas Muller and I need a new badge: Thomas Muller
+plain:  # nothing here is private, so nothing may be hidden
+  - how do I book a meeting room
+  - Can I take leave on Diwali?
+  - Microsoft Teams keeps crashing
+  - the Bengaluru office has no internet
+  - does the policy cover paternity leave
+  - my mouse is not working
+  - Is Good Friday a holiday?
+  - I need a licence for Photoshop
+  - my manager rejected my leave, what now
+  - the new joiner has no laptop
+  - Oracle login page shows an error
+  - can the whole team work from home on Friday
+  - Zoom has no sound
+  - who is the head of HR
+  - Chrome is using too much memory
+  - how many sick days are left in the policy
+  - the scanner on floor 2 is broken
+  - What does probation mean?
+  - Salesforce is very slow today
+  - I want to change my working hours

@@ -1,0 +1,5 @@
+# US dollars for one million tokens, from console.groq.com/docs/models on 24 December 2026.
+# Models not listed here (NVIDIA's free preview) are counted as "no published price".
+openai/gpt-oss-120b: {in: 0.33, out: 0.71}
+openai/gpt-oss-20b: {in: 0.17, out: 0.36}
+openai/gpt-oss-safeguard-20b: {in: 0.17, out: 0.36}

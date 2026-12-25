@@ -1,0 +1,62 @@
+name: leangate
+
+services:
+  models:  # finds private data and compares questions, on this computer
+    build: ./models
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://localhost:8000/docs')"
+      interval: 5s
+      start_period: 90s
+
+  leangate:
+    build: ./leangate
+    env_file: .env
+    volumes: ["record:/data"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {models: {condition: service_healthy}}
+
+  hr-app:
+    build: ./apps
+    command: uvicorn hr:app --host 0.0.0.0 --port 8001
+    environment:
+      LEANGATE_URL: http://leangate:8000
+      LEANGATE_KEY: ${HR_KEY}
+      GUARDRAILS: "true"   # true or false
+      ROUTING: "true"      # true or false
+      PRIVACY: "true"      # true or false
+      CACHE: "true"        # true or false
+    ports: ["127.0.0.1:8001:8001"]
+
+  ticket-app:
+    build: ./apps
+    command: uvicorn ticket:app --host 0.0.0.0 --port 8002
+    environment:
+      LEANGATE_URL: http://leangate:8000
+      LEANGATE_KEY: ${TICKET_KEY}
+      GUARDRAILS: "true"   # true or false
+      ROUTING: "true"      # true or false
+      PRIVACY: "true"      # true or false
+      CACHE: "true"        # true or false
+    ports: ["127.0.0.1:8002:8002"]
+
+  finance-app:  # the third app. Start it live: docker compose --profile third up -d finance-app
+    profiles: [third]
+    build: ./apps
+    command: uvicorn finance:app --host 0.0.0.0 --port 8003
+    environment:
+      LEANGATE_URL: http://leangate:8000
+      LEANGATE_KEY: ${FINANCE_KEY}
+    ports: ["127.0.0.1:8003:8003"]
+
+  compare:  # the demo: the same messages with and without LeanGate
+    build: ./apps
+    command: uvicorn compare:app --host 0.0.0.0 --port 8004
+    env_file: .env
+    environment:
+      LEANGATE_URL: http://leangate:8000
+    volumes: ["compare:/data", "./leangate/prices.yml:/srv/prices.yml:ro"]
+    ports: ["127.0.0.1:8004:8004"]
+
+volumes:
+  record:
+  compare:

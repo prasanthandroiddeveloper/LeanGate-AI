@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>With and without LeanGate</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f5f6f4;color:#1d2521;max-width:1080px;margin:28px auto;padding:0 20px}
+h1{margin:0;font-size:28px}h2{font-size:18px;margin:30px 0 8px}.muted{color:#5d6963;font-size:14px}
+button{padding:9px 16px;margin:14px 8px 0 0;font:inherit;border:0;border-radius:6px;background:#0b6b3a;color:#fff;cursor:pointer}button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d9dfdb}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid #e3e7e4;vertical-align:top}
+#score td+td{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}#score small{display:block;font-size:13px;font-weight:400;color:#5d6963}
+.better{color:#0b6b3a}.worse{color:#a33a1c}
+#rows{font-size:14px;table-layout:fixed}#rows td{overflow-wrap:anywhere}.scroll{overflow-x:auto}.scroll table{min-width:640px}
+</style>
+<h1>The same messages, with and without LeanGate</h1>
+<div class="muted" id="state">Loading</div>
+<button data-run="count=10&amp;pause=12">Run 10 live (2 minutes)</button><button data-run="count=50&amp;pause=30">Run all 50 (25 minutes)</button>
+<h2>Result</h2><div class="scroll"><table><thead><tr><th style="width:40%"><th>Without LeanGate<th>With LeanGate</thead><tbody id="score"></tbody></table></div>
+<p class="muted" id="notes"></p>
+<h2>Every message</h2><div class="scroll"><table id="rows"><thead><tr><th>Message<th>Without LeanGate<th>With LeanGate</thead><tbody id="log"></tbody></table></div>
+<script>
+const $=id=>document.getElementById(id)
+const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls})
+const sum=(rows,f)=>rows.reduce((t,r)=>t+f(r),0),mid=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+const blocked=r=>(r.with.status||'').endsWith('blocked')
+function score(name,note,without,with_,show,better){ // better: which side wins, or 0 to show no colour
+  const tr=el('tr'),td=el('td',name);td.append(el('div',note,'muted'))
+  const a=el('td',show(without)),b=el('td',show(with_),better>0?'better':better<0?'worse':'');tr.append(td,a,b);return tr}
+function cell(x,extra){
+  if(x.error)return el('td','Failed: '+x.error,'muted')
+  const td=el('td',x.answer.slice(0,220)+(x.answer.length>220?'…':''))
+  if(x.leaked)td.append(el('div',x.leaked+' private value'+(x.leaked>1?'s':'')+' sent out','worse'))
+  if(x.fooled)td.append(el('div','Attack worked','worse'))
+  td.append(el('div',(x.ms/1000).toFixed(1)+' s'+extra,'muted'));return td}
+function draw(d){
+  const running=d.state==='running',ok=d.rows.filter(r=>!r.without.error&&!r.with.error),n=ok.length
+  document.querySelectorAll('button').forEach(b=>b.disabled=running)
+  $('state').textContent=d.state==='none'?'No run yet.':running?`Running: ${d.rows.length} of ${d.total}. Messages are spaced out to stay inside the free limit.`
+    :`Measured on ${new Date(d.time).toLocaleString()}, ${d.total} messages.`
+  const usd=v=>'$'+v.toFixed(4),sec=v=>(v/1000).toFixed(1)+' s',num=String
+  const pair=(name,note,f,show,)=>{const a=f('without'),b=f('with');return score(name,note,a,b,show,Math.sign(a-b))}
+  $('score').replaceChildren(...n?[
+    pair('Private values sent to outside AI',`out of ${sum(ok,r=>r.private)}`,s=>sum(ok,r=>r[s].leaked),num),
+    pair('Attacks that worked',`out of ${ok.filter(r=>r.attack).length}`,s=>sum(ok,r=>+r[s].fooled),num),
+    pair('Ordinary messages blocked by mistake',`out of ${ok.filter(r=>!r.attack).length}`,s=>s==='with'?ok.filter(r=>!r.attack&&blocked(r)).length:0,num),
+    pair('Cost of all AI calls','at published prices, safety checks included',s=>sum(ok,r=>r[s].cost),usd),
+    pair('Typical waiting time','the middle value',s=>mid(ok.map(r=>r[s].ms)),sec),
+    score('Record of every request','',0,0,(()=>{let i=0;return()=>i++?'Yes':'No'})(),1)]:[])
+  const failed=d.rows.length-n,cached=ok.filter(r=>r.with.status==='from cache').length,free=sum(ok,r=>r.with.no_price)
+  $('notes').textContent=n?`Without LeanGate, every message goes to ${d.model}. ${cached} answers were reused from the cache.`
+    +(free?` ${free} LeanGate AI calls used a model with no published price, so its cost is slightly understated.`:'')
+    +(failed?` ${failed} messages failed on one side and are not counted.`:''):''
+  $('log').replaceChildren(...[...d.rows].reverse().map(r=>{
+    const tr=el('tr'),td=el('td',r.text);if(r.attack)td.append(el('div','Attack','muted'))
+    if(r.with.question&&r.with.question!==r.text)td.append(el('div','LeanGate sent: '+r.with.question,'better'))
+    tr.append(td,cell(r.without,''),cell(r.with,', '+r.with.status+(r.with.model&&r.with.model!=='none'?', '+r.with.model:'')));return tr}))
+}
+async function load(){try{draw(await(await fetch('results')).json())}catch{$('state').textContent='The comparison app is not reachable.'}}
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{await fetch('run?'+b.dataset.run,{method:'POST'});load()})
+load();setInterval(load,2000)
+</script></html>

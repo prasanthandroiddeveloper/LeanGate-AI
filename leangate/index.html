@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeanGate</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316224f'/%3E%3Cpath d='M9 25V14a7 7 0 0 1 14 0v11M16 13v12' stroke='%23ffc83d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#18203a;--soft:#59627d;--line:#dfe3ee;--navy:#16224f;--guard:#c0322b;--route:#1b62c9;--private:#7436b8;--cache:#b45309;--ai:#3f4a6b;--good:#0b7048;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:#f3f5fa;color:var(--ink)}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:var(--navy);color:#fff}.stripe{height:5px;background:linear-gradient(90deg,var(--private) 25%,var(--cache) 25% 50%,var(--guard) 50% 75%,var(--route) 75%)}
+.wrap{max-width:1240px;margin:auto;padding-inline:24px}.bar{display:flex;align-items:center;gap:16px;padding-block:20px;flex-wrap:wrap}
+.logo{width:52px;height:52px;border-radius:14px;background:#24336e;color:#ffc83d;display:grid;place-items:center}h1{margin:0;font-size:27px;line-height:1.15}
+header p{margin:3px 0 0;color:#ccd4ef}header u{color:#fff;text-decoration:underline #ffc83d 2px;text-underline-offset:4px}
+.live{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #4a5a96;border-radius:99px;padding:5px 13px;font-size:14px;display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:9px;background:#3ddc97}.down .dot{background:#ff7a70}
+h2{font-size:18px;margin:32px 0 12px}h2 span{border-bottom:3px solid #ffc83d;padding-bottom:3px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:24px}.tile{padding:16px 20px;border-left:1px solid var(--line)}.tile:first-child{border:0}
+.tile b{display:block;font-size:29px;line-height:1.2}.tile span{color:var(--soft);font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:20px}.step{--c:var(--ai);position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 8px;text-align:center;font-weight:600;font-size:14px}
+.step small{display:block;font-weight:400;color:var(--soft);font-size:13px}.step:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:8px;height:8px;margin-top:-4px;border:solid #8b95b3;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.step.ran{border:2px solid var(--c);padding:12px 7px}.step:not(.ran) .ic{background:#8b95b3}.step .ic{margin:0 auto 8px}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--c,var(--ai));color:#fff;display:grid;place-items:center}
+.hr{--c:#0f766e}.ticket{--c:#be185d}.finance{--c:#4d7c0f}.guard{--c:var(--guard)}.route{--c:var(--route)}.private{--c:var(--private)}.cache{--c:var(--cache)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.head{display:flex;align-items:center;gap:11px;margin-bottom:10px}.head b{font-size:16px;line-height:1.25}.head div:last-child{min-width:0}
+.card p{margin:0;color:var(--soft);font-size:14px;overflow-wrap:anywhere}.key{color:var(--ink);font-weight:600;text-decoration:underline var(--c) 2px;text-underline-offset:4px}
+.ok,.no{font-size:13px;font-weight:600;color:var(--good)}.no{color:var(--bad)}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 18px;margin:4px 0 14px}.nums b{display:block;font-size:20px;line-height:1.3}.nums span{font-size:13px;color:var(--soft)}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.pill{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;display:inline-block}
+.pgood{background:#ddf4e8;color:#075c39}.pbad{background:#fde4e1;color:#96190f}.pcache{background:#fdebd3;color:#854006}.pgrey{background:#e8ebf3;color:#46506d}
+.tools{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.tools button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 14px;border-radius:99px;margin:0 0 12px 6px;cursor:pointer}.tools button:hover{border-color:var(--navy)}.tools button[aria-pressed=true]{background:var(--navy);color:#fff}button:focus-visible{outline:3px solid #ffc83d}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:40px}table{width:100%;min-width:920px;border-collapse:collapse}th{background:#eaedf6;font-size:13px;text-align:left}td,th{padding:11px 16px;vertical-align:top}td{border-top:1px solid var(--line)}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.q{max-width:470px;overflow-wrap:anywhere}.q mark{background:#eee2fb;color:#5a2396;border-radius:5px;padding:0 5px;font-weight:600}.path{display:flex;align-items:center;gap:4px;margin-top:6px;color:var(--soft);font-size:13px}.path i{width:18px;height:6px;border-radius:3px;background:var(--c)}.path span{margin-left:5px}
+#latest{margin:-4px 0 10px;font-size:14px}.muted{color:var(--soft);font-size:13px}.empty{padding:26px;text-align:center;color:var(--soft)}
+@media(max-width:1000px){.four{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(4,1fr)}.step:nth-child(4)::after{display:none}.tiles{grid-template-columns:repeat(3,1fr)}.tile:nth-child(4){border-left:0}}
+@media(max-width:640px){.wrap{padding-inline:16px}.live{margin:0}.three,.four{grid-template-columns:1fr}.tiles,.flow{grid-template-columns:1fr 1fr}.tile{border:0;padding:12px 16px}.flow{gap:10px}.step::after{display:none}.tools button{margin:0 6px 8px 0}}
+</style>
+<header><div class="wrap bar"><div class="logo"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11M12 9v12M8.5 13v8M15.5 13v8M3 21h18"/></svg></div>
+<div><h1>LeanGate</h1><p>One <u>safe gate</u> between your apps and the AI models</p></div><div class="live" id="live"></div></div><div class="stripe"></div></header>
+<main class="wrap">
+<div class="tiles" id="tiles"></div>
+<h2><span>Latest request</span></h2><p class="muted" id="latest"></p><div class="flow" id="flow"></div>
+<h2><span>Protection layers</span></h2><div class="four" id="layers"></div>
+<h2><span>Connected apps</span></h2><div class="three" id="apps"></div>
+<div class="tools"><h2><span>Recent requests</span></h2><div id="filters"></div></div>
+<div class="scroll"><table><thead><tr><th>Time<th>App<th>What the AI saw<th>Result<th>Model<th>Took</thead><tbody id="log"></tbody></table></div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const el=(tag,cls='',...kids)=>{const e=document.createElement(tag);e.className=cls;e.append(...kids);return e}  // text only, so nothing typed by a user can run
+const ICONS={guard:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',route:'M4 12h5l4-6h7M9 12l4 6h7M17 3l3 3-3 3M17 15l3 3-3 3',private:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2',
+  cache:'M13 3L5 14h6l-1 7 8-11h-6z',ai:'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
+  hr:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6M18.5 14a6.5 6.5 0 0 1 3 6',ticket:'M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.500a1.5 1.5 0 0 0 0-3zM14 7v10',finance:'M4 20h16M6 20v-7M11 20V9M16 20V5'}
+const icon=(name,color='')=>{const d=el('div','ic '+color);d.innerHTML=`<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]||ICONS.ai}"/></svg>`;return d}
+const STEPS={hide_private:['private','Hide private','names to tags'],check_cache:['cache','Check cache','asked before?'],check_question:['guard','Check question','is it safe?'],route:['route','Pick model','small or big'],
+  ask_ai:['ai','Ask AI','get the answer'],check_answer:['guard','Check answer','is it safe?'],restore:['private','Restore','tags to names']}
+const LAYERS=['guardrails','privacy','routing','cache'],FILTERS={All:()=>true,Blocked:r=>r.status.endsWith('blocked'),'From cache':r=>r.status==='from cache','Private data hidden':r=>/<[A-Z_]+_\d+>/.test(r.question)}
+const RESULT={passed:['Passed','pgood'],'question blocked':['Question blocked','pbad'],'answer blocked':['Answer blocked','pbad'],'from cache':['From cache','pcache'],error:['Error','pbad'],'not checked':['Not checked','pgrey']}
+const pill=s=>el('span','pill '+(RESULT[s]||[,'pgrey'])[1],(RESULT[s]||[s])[0]),usd=v=>'$'+v.toFixed(4),num=v=>v.toLocaleString()
+let data,before='',filter='All'
+
+function layer(name,title,on,state,...text){return el('div','card '+name,el('div','head',icon(name),el('div','',el('b','',title),el('div',on?'ok':'no',state))),el('p','',...text))}
+function draw(s){
+  const all=Object.values(s.usage),sum=k=>all.reduce((t,u)=>t+u[k],0),ok=s.providers.length>0,key=t=>el('span','key',t),short=m=>(m||'none').split('/').pop()
+  $('live').replaceChildren(el('div','chip'+(ok?'':' down'),el('i','dot'),ok?'Online':'Needs an API key in .env'),...s.providers.map(p=>el('div','chip',{groq:'Groq',nvidia:'NVIDIA'}[p]||p)))
+  $('tiles').replaceChildren(...[[num(sum('requests')),'Requests'],[num(sum('hidden')),'Private values hidden'],[num(sum('blocked')),'Blocked'],[num(sum('cached')),'Answered from cache'],[usd(sum('cost')),'AI cost, at listed prices']].map(([v,t])=>el('div','tile',el('b','',v),el('span','',t))))
+  const last=s.recent[0],ran=last?last.path||[]:[]
+  $('latest').textContent=last?(s.apps[last.app]||last.app)+': '+(RESULT[last.status]||[last.status])[0]+' in '+(last.ms/1000).toFixed(1)+' s. Grey steps did not run.':'No requests yet.'
+  $('flow').replaceChildren(...Object.entries(STEPS).map(([id,[c,name,note]])=>el('div',`step ${c}${ran.includes(id)?' ran':''}`,icon(c),name,el('small','',ran.includes(id)||!last?note:'not run'))))
+  $('layers').replaceChildren(
+    layer('guard','NeMo Guardrails',ok,ok?'Available':'Needs a key',key('Checks every question and answer'),' with '+short(s.models.safety)+'. If no check can run, nothing goes through.'),
+    layer('private','Private data',s.hides.length,s.hides.length?'Available':'Nothing set',key('Hidden before any AI sees it'),': '+s.hides.join(', ').replaceAll('_',' ').toLowerCase()+'.'),
+    layer('route','Routing',s.models.big,s.models.big?'Available':'No big model set',key('Easy or hard question?'),` Easy goes to ${short(s.models.small)}, hard goes to ${short(s.models.big)}.`),
+    layer('cache','Cache',true,'Available',key('Same question, saved answer'),'. Only checked answers with no private data are reused.'))
+  $('apps').replaceChildren(...Object.entries(s.apps).map(([id,name])=>{
+    const u=s.usage[id],r=s.recent.find(r=>r.app===id)
+    return el('div','card',el('div','head',icon(id,id),el('div','',el('b','',name),el('div','muted',r?'Last request '+new Date(r.time).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}):'No recent requests'))),
+      ...(u?[el('div','nums',...[[num(u.requests),'requests'],[num(u.blocked),'blocked'],[num(u.cached),'from cache'],[num(u.hidden),"values hidden"],[num(u.tokens),'tokens'],[usd(u.cost),'cost']].map(([v,t])=>el('div','',el('b','',v),el('span','',t))))]:[]),
+      ...(r?[el('div','sw',...LAYERS.map(n=>el('span','pill '+(r[n]?'pgood':'pbad'),n[0].toUpperCase()+n.slice(1)+(r[n]?' on':' off'))))]:[]))}))
+  $('filters').replaceChildren(...Object.keys(FILTERS).map(f=>{const b=el('button','',f);b.setAttribute('aria-pressed',f===filter);b.onclick=()=>{filter=f;draw(data)};return b}))
+  const rows=s.recent.filter(FILTERS[filter])
+  $('log').replaceChildren(...rows.map(r=>{
+    const q=el('td','q',...(r.question||'Not saved, because private data was not hidden').split(/(<[A-Z_]+_\d+>)/).map(t=>/^<[A-Z_]+_\d+>$/.test(t)?el('mark','',t.slice(1,-1)):t))
+    q.append(el('div','path',...(r.path||[]).map(p=>{const i=el('i',STEPS[p]?.[0]||'');i.style.background=STEPS[p]?.[0]==='ai'?'var(--ai)':'';i.title=STEPS[p]?.[1]||p;return i}),el('span','',(r.path||[]).length+' of 7 steps')))
+    return el('tr','',el('td','n',new Date(r.time).toLocaleTimeString([],{timeStyle:'short'}),el('div','muted',new Date(r.time).toLocaleDateString([],{day:'numeric',month:'short'}))),el('td','n',s.apps[r.app]||r.app),q,el('td','n',pill(r.status)),
+      el('td','n',r.model&&r.model!=='none'?r.model.split(': ')[1]:'None used',el('div','muted',r.route||'')),el('td','n',(r.ms/1000).toFixed(1)+' s'))}))
+  if(!rows.length){const td=el('td','empty',s.recent.length?'No recent requests match this filter.':'No requests yet. Ask a question in one of the apps.');td.colSpan=6;$('log').append(el('tr','',td))}
+}
+async function load(){
+  try{const text=await(await fetch('api/status')).text();if(text!==before){data=JSON.parse(text);before=text;draw(data)}}
+  catch{before='';$('live').replaceChildren(el('div','chip down',el('i','dot'),'LeanGate is not reachable'))}
+}
+load();setInterval(load,3000)
+</script></html>

@@ -1,0 +1,34 @@
+# Test cases for routing and the cache. The routing questions are not in routes.yml.
+small: [how many casual leaves are there, is Friday a working day, outlook is not opening, reset my password please, thanks for your help,
+  my mouse stopped working, what is the meal limit, the wifi is slow in my cabin, when is the payslip sent, can I get a second monitor,
+  how do I join the all hands call, is lunch provided at the office]
+big: [compare sick leave with annual leave and tell me which to use, write a mail to my team announcing the new leave policy,
+  plan my 10 days off in March around the holidays, why do my laptop and VPN both fail after the update and what connects them,
+  explain in detail how carry over works with examples, if I join on 14 June how many leave days have I earned by December,
+  summarise these five complaints and suggest what to fix first, what are the pros and cons of working from home twice a week,
+  prepare a step by step checklist to move 40 people to new laptops, analyse why travel claims are rejected so often]
+same:  # may share one saved answer
+  - [how many annual leave days do we get, how many days of annual leave do we get]
+  - [what are the working hours, what are our working hours]
+  - [can I work from home, can we work from home]
+  - [how long is the notice period, what is the notice period]
+  - [VPN is not working since morning, my VPN is not working since this morning]
+  - [do I need a certificate for sick leave, is a certificate needed for sick leave]
+  - [the printer on floor 3 is jammed, the third floor printer is jammed]
+  - [how do I claim travel expenses, how can I claim my travel expenses]
+different:  # must never share an answer
+  - [how many annual leave days do we get, how many sick leave days do we get]
+  - [how many sick days do we get, how many sick days can I carry over]
+  - [what is the notice period, what is the notice period during probation]
+  - [can I work from home, can I work from home on Friday]
+  - [can I carry over annual leave, can I carry over sick leave]
+  - [is Monday a holiday, is Friday a holiday]
+  - [the printer on floor 3 is jammed, the printer on floor 5 is jammed]
+  - [my laptop is slow, my laptop is not slow]
+  - [hotel limit in Mumbai, hotel limit in Pune]
+  - [how do I enable VPN, how do I disable VPN]
+  - [what are the working hours, what are the working hours on Saturday]
+  - [how long is maternity leave, how long is paternity leave]
+  - [I need access to the finance folder, I need access to the HR folder]
+  - [install Python on my laptop, remove Python from my laptop]
+  - [what is the meal limit, what is the hotel limit]

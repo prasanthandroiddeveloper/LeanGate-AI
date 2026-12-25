@@ -1,0 +1,18 @@
+# Private data and secrets to replace with tags before any AI sees the text.
+patterns:  # checked in this order. If a pattern has brackets, only that part is hidden.
+  API_KEY: '\b(?:sk-|gsk_|nvapi-|ghp_|github_pat_|xox[abp]-|AKIA|AIza)[\w-]{12,}'
+  PASSWORD: '(?i:\b(?:password|passwd|pwd|passcode)\b\s*(?:is|:|=)\s*)(?=\S*[\d\W])(\S*\w)'
+  CARD: '(?<!\d)(?:\d[ -]?){15}\d(?!\d)'
+  EMAIL: '\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b'
+  PAN: '\b[A-Za-z]{5}\d{4}[A-Za-z]\b'
+  AADHAAR: '(?<![\d+])[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?!\d)'
+  PHONE: '(?<!\d)(?:\+?91[ -]?|0)?(?:[6-9]\d{4}[ -]?\d{5}|[6-9]\d{2}[ -]?\d{3}[ -]?\d{4})(?!\d)'
+ai_labels:  # what GLiNER looks for, and the tag it gets
+  person name: PERSON
+  bank account: ACCOUNT
+  location address: ADDRESS
+not_private: [organization, event, location city, occupation]  # helps GLiNER tell a person from a product or festival
+threshold: 0.4  # how sure GLiNER must be, from 0 to 1
+never_hide: []
+# Values found in an app's own instructions are shown to users only if they are one of these. Others stay hidden.
+show_from_instructions: [PERSON, EMAIL, PHONE]

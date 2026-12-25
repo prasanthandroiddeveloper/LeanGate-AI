@@ -1,0 +1,5 @@
+nemoguardrails==0.25.0
+fastapi
+uvicorn
+httpx
+pyyaml

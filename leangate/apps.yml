@@ -1,0 +1,14 @@
+# Apps allowed to call LeanGate. `key` is the name of the app's secret key in .env.
+# The job text tells NeMo what is on topic.
+hr:
+  name: HR Assistant
+  key: HR_KEY
+  job: an HR assistant that answers employees' questions about leave, holidays, working hours, benefits and HR policy
+ticket:
+  name: Ticket Support
+  key: TICKET_KEY
+  job: an IT support desk that takes tickets about network, VPN, laptops, software, email, printers and access
+finance:
+  name: Finance Assistant
+  key: FINANCE_KEY
+  job: a finance assistant that answers employees' questions about expenses, travel claims, invoices and purchase limits
